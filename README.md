@@ -1,4 +1,25 @@
-# 🌐 Community Hub
+name: Deploy Astro to Vercel
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install Dependencies
+        run: npm install --prefix astro-frontend
+      - name: Build
+        run: npm run build --prefix astro-frontend
+      - name: Deploy to Vercel
+        run: npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}# 🌐 Community Hub
 
 Platform komunitas modern dengan:
 - **Astro + React** untuk tampilan cepat
