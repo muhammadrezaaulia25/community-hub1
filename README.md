@@ -32,3 +32,21 @@ Platform komunitas modern dengan:
 cd strapi-backend
 npm install
 npm run develop
+---
+import ArticleCard from "../components/ArticleCard.jsx";
+import { getAISummary } from "../utils/aiSummary.js";
+
+const articles = await fetch("http://localhost:1337/api/articles").then(r => r.json());
+---
+
+<html>
+  <head><title>Community Hub</title></head>
+  <body>
+    <h1>🌐 Community Hub</h1>
+    <p>Platform berbasis Astro + Strapi + AI untuk berbagi artikel dan ide kreatif.</p>
+
+    {articles.data.map((a) => (
+      <ArticleCard title={a.attributes.title} summary={await getAISummary(a.attributes.content)} />
+    ))}
+  </body>
+</html>
